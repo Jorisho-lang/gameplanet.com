@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b18">
+<meta name="description" content="GamePlanet: kostenlose Browsergames. Spiele Quiz, Memory und Zahlenrätsel direkt im Browser.">
+<title>GamePlanet | Kostenlose Browsergames</title>
+<style>
+:root{--bg:#090b18;--panel:#12172b;--panel2:#1a2140;--text:#f4f6ff;--muted:#a9b2d0;--purple:#9b7bff;--blue:#55c7ff;--green:#63e6be;--line:#293252}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#24204c 0,transparent 38%),radial-gradient(ellipse at 95% 15%,#102d50 0,transparent 32%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;border:0;border-radius:13px;padding:12px 17px;background:linear-gradient(110deg,var(--purple),#647dff);color:white;font-weight:750;box-shadow:0 7px 22px #6b5bff25}button:hover{filter:brightness(1.1)}button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.wrap{width:min(1120px,calc(100% - 32px));margin:auto}.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}.brand{font-weight:950;letter-spacing:1px;font-size:1.35rem}.brand span{color:var(--blue)}.nav{display:flex;gap:8px;flex-wrap:wrap}.nav button{background:transparent;box-shadow:none;color:var(--muted);padding:9px 12px}.nav button.active,.nav button:hover{background:#ffffff12;color:white}
+.hero{padding:42px 0 34px;display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:center}.eyebrow{color:var(--green);font-weight:800;text-transform:uppercase;letter-spacing:2px;font-size:.78rem}h1{font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.02;margin:12px 0 18px;letter-spacing:-2px}.gradient{background:linear-gradient(90deg,#c7a8ff,#63d6ff);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:var(--muted);max-width:620px;font-size:1.08rem}.hero-card{background:linear-gradient(145deg,#28234f,#142b47);border:1px solid #ffffff20;border-radius:25px;padding:25px;text-align:center;box-shadow:0 25px 80px #0005}.orb{font-size:5rem;filter:drop-shadow(0 10px 24px #8f6dff88)}.hero-card strong{display:block;font-size:1.2rem}.hero-card small{color:var(--muted)}
+.searchrow{display:flex;gap:10px;margin:12px 0 24px}.searchrow input{flex:1;min-width:0;background:#11172b;border:1px solid var(--line);border-radius:13px;padding:13px 15px;color:white}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 15px}.section-head h2{margin:0;font-size:1.55rem}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.gamecard{background:linear-gradient(160deg,#171e37,#101528);border:1px solid var(--line);border-radius:20px;padding:18px;transition:.18s;display:flex;flex-direction:column;min-height:220px}.gamecard:hover{transform:translateY(-3px);border-color:#7565ce}.gameicon{font-size:2.6rem;margin-bottom:8px}.tag{display:inline-block;color:var(--blue);background:#55c7ff16;border-radius:30px;padding:4px 9px;font-size:.75rem;font-weight:750}.gamecard h3{margin:9px 0 4px}.gamecard p{color:var(--muted);margin:0 0 15px;flex:1}.gamecard button{width:100%}
+.gamearea{display:none;margin:26px 0 60px;background:#11172b;border:1px solid var(--line);border-radius:22px;padding:clamp(17px,4vw,30px)}.gamearea.show{display:block}.game-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.game-top h2{margin:0}.ghost{background:#ffffff12;box-shadow:none}.game-content{max-width:700px;margin:22px auto 4px;text-align:center}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.answers button{background:#252e50;box-shadow:none}.answers button.correct{background:#14664e}.answers button.wrong{background:#7b3042}.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:460px;margin:20px auto}.mem{aspect-ratio:1;background:#252e50;border:1px solid #3b4774;border-radius:15px;font-size:clamp(1.5rem,5vw,2.4rem);padding:0}.mem.revealed{background:#30305d}.number-input{display:flex;gap:9px;justify-content:center;margin:18px auto;max-width:360px}.number-input input{width:120px;background:#0b1020;color:white;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}.notice{color:var(--green);min-height:28px;margin-top:12px}.stats{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;color:var(--muted)}footer{border-top:1px solid var(--line);margin-top:50px;padding:24px 0;color:var(--muted);font-size:.88rem}
+
+.feedback{margin:28px 0 45px;background:#11172b;border:1px solid var(--line);border-radius:22px;padding:22px}
+.feedback form{display:grid;gap:12px;max-width:720px}
+.feedback input,.feedback select,.feedback textarea{width:100%;background:#0b1020;color:white;border:1px solid var(--line);border-radius:12px;padding:12px}
+.feedback textarea{min-height:120px;resize:vertical}
+.feedback .hint{color:var(--muted);font-size:.9rem}
+.board-options{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.board{display:grid;grid-template-columns:repeat(8,minmax(28px,54px));gap:3px;justify-content:center;margin:16px auto;max-width:460px}
+.square{aspect-ratio:1;padding:0;border-radius:7px;box-shadow:none;background:#d7dce9;color:#111;font-size:clamp(1.05rem,4vw,2rem);display:grid;place-items:center}
+.square.dark{background:#465477}.square.light{background:#d7dce9}.square.selected{outline:4px solid #63e6be;outline-offset:-4px}
+.board-help{background:#ffffff0b;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left;color:var(--muted);margin:12px auto;max-width:620px}
+.statusline{min-height:28px;color:var(--green);font-weight:700}
+.hidden{display:none!important}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:25px}.hero-card{display:none}.grid{grid-template-columns:1fr 1fr}.top{align-items:flex-start;gap:12px;flex-direction:column}.nav{width:100%}}
+@media(max-width:460px){.grid{grid-template-columns:1fr}.answers{grid-template-columns:1fr}.memory{gap:7px}.gamecard{min-height:190px}}
+</style>
+</head>
+<body>
+<header class="wrap top">
+  <div class="brand">🎮 GAME<span>PLANET</span></div>
+  <nav class="nav" aria-label="Hauptnavigation">
+    <button class="active" data-filter="Alle">Alle Spiele</button>
+    <button data-filter="Quiz">Quiz</button><button data-filter="Puzzle">Puzzle</button><button data-filter="Arcade">Arcade</button><button data-filter="Brettspiel">Brettspiele</button>
+  </nav>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <div><div class="eyebrow">Dein kostenloser Spielplatz</div><h1>Spiel los.<br><span class="gradient">Entdecke Neues.</span></h1>
+      <p>Browsergames, schnelle Rätsel, Brettspiele und ein bisschen Gehirntraining. Direkt hier spielen, ohne Download und ohne Anmeldung.</p>
+      <button onclick="document.getElementById('spiele').scrollIntoView({behavior:'smooth'})">Spiele entdecken ↓</button>
+    </div>
+    <div class="hero-card"><div class="orb">🪐</div><strong>Dein nächstes Lieblingsspiel wartet.</strong><small>7 kostenlose Spiele zum Start</small></div>
+  </section>
+  <div class="section-head" id="spiele"><div><div class="eyebrow">Game-Bibliothek</div><h2>Wähle dein Spiel</h2></div><span class="muted" id="count">7 Spiele</span></div>
+  <div class="searchrow"><input id="search" type="search" placeholder="🔎 Spiel suchen …" aria-label="Spiele suchen"></div>
+  <section class="grid" id="cards">
+    <article class="gamecard" data-category="Quiz" data-name="Wissensblitz Quiz"><div class="gameicon">🧠</div><span class="tag">QUIZ</span><h3>Wissensblitz</h3><p>Teste dein Wissen mit kurzen Fragen aus verschiedenen Bereichen.</p><button onclick="openGame('quiz')">Jetzt spielen</button></article>
+    <article class="gamecard" data-category="Puzzle" data-name="Memory Karten"><div class="gameicon">🃏</div><span class="tag">PUZZLE</span><h3>Memory</h3><p>Finde alle passenden Kartenpaare mit möglichst wenigen Zügen.</p><button onclick="openGame('memory')">Jetzt spielen</button></article>
+    <article class="gamecard" data-category="Arcade" data-name="Zahlenblitz Rätsel"><div class="gameicon">🔢</div><span class="tag">ARCADE</span><h3>Zahlenblitz</h3><p>Finde die geheime Zahl. Schaffst du es mit wenigen Versuchen?</p><button onclick="openGame('number')">Jetzt spielen</button></article>
+    <article class="gamecard" data-category="Brettspiel" data-name="Schach Chess Strategie"><div class="gameicon">♟️</div><span class="tag">BRETTSPIEL</span><h3>Schach</h3><p>Spiele gegen den Computer oder zu zweit an einem Gerät.</p><button onclick="openGame('chess')">Jetzt spielen</button></article>
+    <article class="gamecard" data-category="Brettspiel" data-name="Dame Checkers"><div class="gameicon">⚫</div><span class="tag">BRETTSPIEL</span><h3>Dame</h3><p>Springe über gegnerische Steine und werde zur Dame.</p><button onclick="openGame('checkers')">Jetzt spielen</button></article>
+    <article class="gamecard" data-category="Brettspiel" data-name="Mühle Nine Mens Morris"><div class="gameicon">⭕</div><span class="tag">BRETTSPIEL</span><h3>Mühle</h3><p>Bilde Reihen aus drei Steinen und entferne gegnerische Steine.</p><button onclick="openGame('mills')">Jetzt spielen</button></article>
+    <article class="gamecard" data-category="Arcade" data-name="Sternen-Sprung Jump and Run Plattform"><div class="gameicon">🌠</div><span class="tag">JUMP &amp; RUN</span><h3>Sternen-Sprung</h3><p>Springe über Plattformen, sammle Sterne und erreiche die Zielflagge!</p><button onclick="window.location.href='jumprun.html'">Jetzt spielen</button></article>
+  </section>
+  <section class="gamearea" id="gamearea">
+    <div class="game-top"><h2 id="game-title">Spiel</h2><button class="ghost" onclick="closeGame()">← Zurück zu den Spielen</button></div>
+    <div class="game-content" id="game-content"></div>
+  </section>
+  <section class="feedback" id="feedback">
+    <div class="eyebrow">Wir möchten besser werden</div>
+    <h2>💬 Feedback &amp; Fehler melden</h2>
+    <p class="muted">Ist dir ein Fehler aufgefallen oder hast du eine Idee? Schreib uns!</p>
+    <form id="feedbackForm">
+      <label>Worum geht es?
+        <select id="feedbackGame"><option>Allgemeines Feedback</option><option>Wissensblitz</option><option>Memory</option><option>Zahlenblitz</option><option>Sternen-Sprung</option></select>
+      </label>
+      <label>Deine Nachricht
+        <textarea id="feedbackMessage" required maxlength="3000" placeholder="Beschreibe deinen Vorschlag oder Fehler …"></textarea>
+      </label>
+      <label>Dein Name (optional)
+        <input id="feedbackName" maxlength="60" placeholder="Name oder Spitzname">
+      </label>
+      <button type="submit">Feedback per E-Mail senden</button>
+      <p class="hint">Dein E-Mail-Programm öffnet sich mit deiner Nachricht. Du musst die E-Mail dort noch selbst absenden.</p>
+    </form>
+  </section>
+</main>
+<footer><div class="wrap">© <span id="year"></span> GamePlanet · Ein kleines unabhängiges Hobbyprojekt. Kostenlos spielbar.</div></footer>
+<script>
+const $=s=>document.querySelector(s);
+$('#year').textContent=new Date().getFullYear();
+$('#feedbackForm').addEventListener('submit',e=>{e.preventDefault();const subject=encodeURIComponent('GamePlanet Feedback: '+$('#feedbackGame').value);const body=encodeURIComponent('Spiel/Bereich: '+$('#feedbackGame').value+'\\nName: '+($('#feedbackName').value||'Nicht angegeben')+'\\n\\nNachricht:\\n'+$('#feedbackMessage').value);window.location.href='mailto:fhkkl943@gmail.com?subject='+subject+'&body='+body;});
+let activeFilter='Alle';
+document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{activeFilter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));filterCards()}));
+$('#search').addEventListener('input',filterCards);
+function filterCards(){let q=$('#search').value.toLowerCase(),n=0;document.querySelectorAll('.gamecard').forEach(c=>{let ok=(activeFilter==='Alle'||c.dataset.category===activeFilter)&&(c.dataset.name.toLowerCase().includes(q)||c.innerText.toLowerCase().includes(q));c.classList.toggle('hidden',!ok);if(ok)n++});$('#count').textContent=n+' Spiele'}
+function openGame(type){$('#gamearea').classList.add('show');$('#gamearea').scrollIntoView({behavior:'smooth',block:'start'});if(type==='quiz')startQuiz();if(type==='memory')startMemory();if(type==='number')startNumber();if(type==='chess')startBoardGame('chess');if(type==='checkers')startBoardGame('checkers');if(type==='mills')startBoardGame('mills')}
+function closeGame(){$('#gamearea').classList.remove('show');$('#game-content').innerHTML=''}
+function scoreBoard(label,value){return `<div class="stats"><span>${label}: <b>${value}</b></span></div>`}
+const questions=[{"q": "Welcher Planet ist der Sonne am nächsten?", "a": ["Venus", "Merkur", "Mars", "Jupiter"], "c": 1}, {"q": "Wie viele Seiten hat ein Würfel?", "a": ["4", "6", "8", "12"], "c": 1}, {"q": "Welches Tier ist ein Säugetier?", "a": ["Hai", "Frosch", "Delfin", "Forelle"], "c": 2}, {"q": "Wie heißt die Hauptstadt von Frankreich?", "a": ["Rom", "Madrid", "Paris", "Lissabon"], "c": 2}, {"q": "Wie viele Minuten hat eine Stunde?", "a": ["50", "60", "70", "100"], "c": 1}, {"q": "Welche Farbe entsteht aus Blau und Gelb?", "a": ["Grün", "Violett", "Orange", "Rosa"], "c": 0}, {"q": "Auf welchem Kontinent liegt Ägypten größtenteils?", "a": ["Europa", "Afrika", "Asien", "Südamerika"], "c": 1}, {"q": "Wie viele Beine hat eine Spinne?", "a": ["6", "8", "10", "12"], "c": 1}, {"q": "Welches Gas nehmen Pflanzen bei der Fotosynthese auf?", "a": ["Sauerstoff", "Kohlendioxid", "Helium", "Wasserstoff"], "c": 1}, {"q": "Wie heißt die größte Zahl mit nur einer Ziffer?", "a": ["8", "9", "10", "0"], "c": 1}, {"q": "Wie viele Bundesländer hat Deutschland?", "a": ["14", "15", "16", "17"], "c": 2}, {"q": "Welcher Ozean ist der größte?", "a": ["Atlantik", "Indischer Ozean", "Arktischer Ozean", "Pazifik"], "c": 3}, {"q": "Wie nennt man gefrorenes Wasser?", "a": ["Dampf", "Eis", "Nebel", "Reif"], "c": 1}, {"q": "Welches Instrument hat Tasten und Saiten?", "a": ["Flöte", "Klavier", "Trommel", "Trompete"], "c": 1}, {"q": "Wie viele Monate haben 31 Tage?", "a": ["5", "6", "7", "8"], "c": 2}, {"q": "Welche Sprache wird hauptsächlich in Brasilien gesprochen?", "a": ["Spanisch", "Portugiesisch", "Französisch", "Englisch"], "c": 1}, {"q": "Wie heißt der rote Planet?", "a": ["Venus", "Mars", "Saturn", "Neptun"], "c": 1}, {"q": "Was ist die Hauptstadt von Italien?", "a": ["Athen", "Rom", "Wien", "Bern"], "c": 1}, {"q": "Welches Tier ist für seinen schwarz-weißen Pelz bekannt?", "a": ["Panda", "Koala", "Fuchs", "Luchs"], "c": 0}, {"q": "Wie viele Ecken hat ein Dreieck?", "a": ["2", "3", "4", "5"], "c": 1}, {"q": "Welches Organ pumpt Blut durch den Körper?", "a": ["Lunge", "Herz", "Magen", "Leber"], "c": 1}, {"q": "Wie heißt der höchste Berg der Erde über dem Meeresspiegel?", "a": ["Mont Blanc", "Mount Everest", "Zugspitze", "Kilimandscharo"], "c": 1}, {"q": "Welche Jahreszeit folgt auf den Sommer?", "a": ["Frühling", "Winter", "Herbst", "Sommer"], "c": 2}, {"q": "Wie viele Stunden hat ein Tag?", "a": ["12", "18", "24", "30"], "c": 2}, {"q": "Welcher Vogel kann besonders gut schwimmen und nicht fliegen?", "a": ["Adler", "Pinguin", "Amsel", "Spatz"], "c": 1}, {"q": "Wie nennt man die Wissenschaft von Sternen und Planeten?", "a": ["Biologie", "Astronomie", "Geologie", "Chemie"], "c": 1}, {"q": "Welche Form hat ein Fußball?", "a": ["Würfel", "Kugel", "Pyramide", "Zylinder"], "c": 1}, {"q": "Was ist die Hauptstadt von Spanien?", "a": ["Barcelona", "Madrid", "Sevilla", "Valencia"], "c": 1}, {"q": "Wie viele Farben hat ein klassischer Regenbogen?", "a": ["5", "6", "7", "8"], "c": 2}, {"q": "Welches Metall ist bei Raumtemperatur flüssig?", "a": ["Eisen", "Quecksilber", "Kupfer", "Gold"], "c": 1}, {"q": "Wie heißt das größte Land der Erde nach Fläche?", "a": ["Kanada", "China", "Russland", "USA"], "c": 2}, {"q": "Was entsteht, wenn Wasser kocht und gasförmig wird?", "a": ["Wasserdampf", "Sand", "Salz", "Eis"], "c": 0}, {"q": "Welches Tier legt Eier und ist ein Säugetier?", "a": ["Huhn", "Schnabeltier", "Krokodil", "Frosch"], "c": 1}, {"q": "Wie viele Minuten sind eine Viertelstunde?", "a": ["10", "15", "20", "25"], "c": 1}, {"q": "Welche Einheit misst elektrische Spannung?", "a": ["Volt", "Meter", "Liter", "Gramm"], "c": 0}, {"q": "Wie heißt die Hauptstadt von Japan?", "a": ["Seoul", "Peking", "Tokio", "Bangkok"], "c": 2}, {"q": "Welche Farbe hat Chlorophyll typischerweise?", "a": ["Rot", "Grün", "Blau", "Gelb"], "c": 1}, {"q": "Wie viele Planeten hat unser Sonnensystem?", "a": ["7", "8", "9", "10"], "c": 1}, {"q": "Welches ist das größte Säugetier?", "a": ["Afrikanischer Elefant", "Blauwal", "Giraffe", "Nilpferd"], "c": 1}, {"q": "Wie heißt die Währung in Japan?", "a": ["Won", "Yen", "Yuan", "Rupie"], "c": 1}, {"q": "Was ist 9 mal 7?", "a": ["56", "63", "72", "79"], "c": 1}, {"q": "Welcher Kontinent ist flächenmäßig der kleinste?", "a": ["Europa", "Australien", "Antarktika", "Südamerika"], "c": 1}, {"q": "Wie nennt man Tiere, die Pflanzen und Fleisch fressen?", "a": ["Pflanzenfresser", "Fleischfresser", "Allesfresser", "Zersetzer"], "c": 2}, {"q": "Welcher Planet ist für seine auffälligen Ringe bekannt?", "a": ["Mars", "Saturn", "Merkur", "Erde"], "c": 1}, {"q": "Wie viele Gramm sind ein Kilogramm?", "a": ["100", "500", "1000", "10.000"], "c": 2}, {"q": "Welches Land hat die Form eines Stiefels?", "a": ["Griechenland", "Italien", "Norwegen", "Portugal"], "c": 1}, {"q": "Wie heißt der Vorgang, bei dem Raupen zu Schmetterlingen werden?", "a": ["Verdunstung", "Metamorphose", "Gärung", "Rostung"], "c": 1}, {"q": "Welcher Sinn gehört zum Ohr?", "a": ["Sehen", "Hören", "Riechen", "Schmecken"], "c": 1}, {"q": "Wie viele Nullen hat eine Million?", "a": ["4", "5", "6", "7"], "c": 2}, {"q": "Welcher Stern steht im Zentrum unseres Sonnensystems?", "a": ["Sirius", "Polarstern", "Sonne", "Wega"], "c": 2}];
+
+function startQuiz(){
+ $('#game-title').textContent='🧠 Wissensblitz · 50 Level';
+ let level=Math.max(1,Number(localStorage.getItem('gp_quiz_level')||1)),score=0,round=[],idx=0;
+ function beginLevel(){round=[questions[(level-1)%questions.length]];idx=0;render()}
+ function render(){
+  const q=round[idx];
+  $('#game-content').innerHTML=`${scoreBoard('Level',level+' / 50')}<p class="muted">Jede Runde hat eine Wissensfrage. Schaffe sie, um das nächste Level freizuschalten.</p><h3>${q.q}</h3><div class="answers">${q.a.map((a,j)=>`<button data-a="${j}">${a}</button>`).join('')}</div><div class="notice" id="feedback"></div><p class="muted">Gesamtfortschritt: ${level-1} von 50 Leveln abgeschlossen</p>`;
+  document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{
+   document.querySelectorAll('[data-a]').forEach(x=>x.disabled=true);
+   if(+b.dataset.a===q.c){score++;b.classList.add('correct');$('#feedback').textContent='Richtig! Level geschafft.'}
+   else{b.classList.add('wrong');$('#feedback').textContent='Leider falsch. Versuche dieses Level noch einmal.'}
+   const ok=+b.dataset.a===q.c;
+   setTimeout(()=>{
+    if(ok){
+      if(level<50){level++;localStorage.setItem('gp_quiz_level',level);$('#game-content').innerHTML=`<h3>✨ Level geschafft!</h3><p>Du hast ${score} richtige Antwort(en) in dieser Sitzung.</p><button id="nextQuiz">Weiter zu Level ${level}</button>`;$('#nextQuiz').onclick=beginLevel}
+      else{$('#game-content').innerHTML=`<h3>🏆 Alle 50 Wissensblitz-Level geschafft!</h3><p>Du hast die höchste Stufe erreicht.</p><button id="restartQuiz">Von vorn spielen</button>`;$('#restartQuiz').onclick=()=>{localStorage.setItem('gp_quiz_level',1);startQuiz()}}
+    }else{render()}
+   },750)
+  })
+ }
+ beginLevel()
+}
+function saveBest(key,score){let old=Number(localStorage.getItem('gp_'+key)||0),best=Math.max(old,score);localStorage.setItem('gp_'+key,best);return best}
+function startMemory(){ $('#game-title').textContent='🃏 Memory';let icons=['🍉','🚀','🎧','🐸','🌈','⚽','🍉','🚀','🎧','🐸','🌈','⚽'].sort(()=>Math.random()-.5),open=[],matched=[],moves=0;function render(){ $('#game-content').innerHTML=`<p>Finde alle sechs Paare. Züge: <b>${moves}</b></p><div class="memory">${icons.map((v,i)=>`<button class="mem ${matched.includes(i)||open.includes(i)?'revealed':''}" data-i="${i}">${matched.includes(i)||open.includes(i)?v:'?'}</button>`).join('')}</div><div class="notice" id="memmsg">${matched.length===12?'Geschafft! Highscore (wenigste Züge): '+bestMoves(moves):'Tippe zwei Karten an.'}</div><button class="ghost" onclick="startMemory()">Neu mischen</button>`;document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{let n=+b.dataset.i;if(open.includes(n)||matched.includes(n)||open.length===2)return;open.push(n);if(open.length===2){moves++;render();if(icons[open[0]]===icons[open[1]]){matched.push(...open);open=[];render();if(matched.length===12)$('#memmsg').textContent='Geschafft! Deine Züge: '+moves+' · Bestwert: '+bestMoves(moves)}else setTimeout(()=>{open=[];render()},850)}else render()})}render()}
+function bestMoves(m){let old=Number(localStorage.getItem('gp_memory')||999),best=Math.min(old,m);localStorage.setItem('gp_memory',best);return best}
+function startNumber(){ $('#game-title').textContent='🔢 Zahlenblitz';let target=Math.floor(Math.random()*50)+1,tries=0;$('#game-content').innerHTML=`<p>Ich denke an eine Zahl zwischen 1 und 50. Errätst du sie?</p><div class="number-input"><input id="guess" type="number" min="1" max="50" inputmode="numeric" placeholder="1–50"><button id="guessbtn">Prüfen</button></div><div class="notice" id="hint" aria-live="polite"></div><p id="attempts">Versuche: 0</p><button class="ghost" onclick="startNumber()">Neue Zahl</button>`;function check(){let v=Number($('#guess').value);if(!v||v<1||v>50){$('#hint').textContent='Bitte gib eine Zahl von 1 bis 50 ein.';return}tries++;$('#attempts').textContent='Versuche: '+tries;if(v===target){let best=Number(localStorage.getItem('gp_number')||999),record=Math.min(best,tries);localStorage.setItem('gp_number',record);$('#hint').textContent='🎉 Richtig! Du hast '+tries+' Versuche gebraucht. Bestwert: '+record;$('#guessbtn').disabled=true}else {$('#hint').textContent=v<target?'Zu niedrig! Versuch es höher.':'Zu hoch! Versuch es niedriger.';$('#hint').style.color=v<target?'#ff667d':'#63e6be';}$('#guess').value='';$('#guess').focus()}$('#guessbtn').onclick=check;$('#guess').onkeydown=e=>{if(e.key==='Enter')check()}}
+
+function startBoardGame(kind){
+ const names={chess:'♟️ Schach',checkers:'⚫ Dame',mills:'⭕ Mühle'};
+ const rules={
+ chess:'Ziel: Den gegnerischen König mattsetzen. Figuren bewegen sich nach ihren üblichen Grundbewegungen. Hinweis: Diese erste Browser-Version nutzt vereinfachte Zugregeln und prüft noch nicht vollständig auf Schach, Matt, Rochade oder en passant.',
+ checkers:'Ziel: Schlage alle gegnerischen Steine oder blockiere sie. Normale Steine ziehen diagonal vorwärts. Du schlägst durch Überspringen eines gegnerischen Steins. Am anderen Ende wird dein Stein zur Dame.',
+ mills:'Ziel: Bilde eine Reihe aus drei eigenen Steinen. Bei einer Mühle darfst du einen gegnerischen Stein entfernen. Lege zuerst neun Steine pro Seite, danach ziehst du auf freie Nachbarpunkte.'
+ };
+ $('#game-title').textContent=names[kind];
+ $('#game-content').innerHTML=`<div class="board-options"><label>Modus <select id="bgMode"><option value="ai">Gegen Computer</option><option value="local">Zwei Spieler an einem Gerät</option><option value="online">Online mit Einladungscode</option></select></label><label id="bgDiffWrap">Schwierigkeit <select id="bgDiff"><option value="easy">Leicht</option><option value="normal">Mittel</option><option value="hard">Schwer</option></select></label><button class="ghost" id="bgRules">Anleitung</button><button class="ghost" id="bgNew">Neues Spiel</button></div><div class="board-help hidden" id="bgHelp">${rules[kind]}</div><div class="stats"><span id="bgTurn">Weiß ist am Zug</span></div><div id="bgBoard"></div><div class="statusline" id="bgStatus">Spiel gestartet.</div><p class="muted" id="bgOnline"></p>`;
+ const el=id=>document.getElementById(id);
+ let mode='ai',difficulty='normal',turn=1,board=[],selected=-1,over=false,phase='place',placed=[0,0],removeMode=false;
+ const chessGlyph={wr:'♖',wn:'♘',wb:'♗',wq:'♕',wk:'♔',wp:'♙',br:'♜',bn:'♞',bb:'♝',bq:'♛',bk:'♚',bp:'♟'};
+ const millPts=[[0,0],[0,3],[0,6],[1,1],[1,3],[1,5],[2,2],[2,3],[2,4],[3,0],[3,1],[3,2],[3,4],[3,5],[3,6],[4,2],[4,3],[4,4],[5,1],[5,3],[5,5],[6,0],[6,3],[6,6]];
+ const millLines=[[0,1,2],[3,4,5],[6,7,8],[9,10,11],[12,13,14],[15,16,17],[18,19,20],[21,22,23],[0,9,21],[3,10,18],[6,11,15],[1,4,7],[16,19,22],[8,12,17],[5,13,20],[2,14,23]];
+ const adj={0:[1,9],1:[0,2,4],2:[1,14],3:[4,10],4:[1,3,5,7],5:[4,13],6:[7,11],7:[4,6,8],8:[7,12],9:[0,10,21],10:[3,9,11,18],11:[6,10,15],12:[8,13,17],13:[5,12,14,20],14:[2,13,23],15:[11,16],16:[15,17,19],17:[12,16],18:[10,19],19:[16,18,20,22],20:[13,19],21:[9,22],22:[19,21,23],23:[14,22]};
+ el('bgRules').onclick=()=>el('bgHelp').classList.toggle('hidden');
+ el('bgMode').onchange=()=>{mode=el('bgMode').value;el('bgDiffWrap').classList.toggle('hidden',mode!=='ai');if(mode==='online'){el('bgOnline').textContent='Online ist noch nicht aktiv. Für echte Einladungscodes und Live-Spielzüge muss GamePlanet zuerst mit einem Echtzeit-Server verbunden werden. GitHub Pages allein reicht dafür nicht.';}else el('bgOnline').textContent='';newGame()};
+ el('bgDiff').onchange=()=>difficulty=el('bgDiff').value;
+ el('bgNew').onclick=newGame;
+ function newGame(){
+  turn=1;selected=-1;over=false;phase='place';placed=[0,0];removeMode=false;
+  if(kind==='chess'){board=Array(64).fill(null);let row=['r','n','b','q','k','b','n','r'];for(let i=0;i<8;i++){board[i]='b'+row[i];board[8+i]='bp';board[48+i]='wp';board[56+i]='w'+row[i]}}
+  if(kind==='checkers'){board=Array(64).fill(null);for(let r=0;r<3;r++)for(let c=0;c<8;c++)if((r+c)%2)board[r*8+c]='b';for(let r=5;r<8;r++)for(let c=0;c<8;c++)if((r+c)%2)board[r*8+c]='r'}
+  if(kind==='mills')board=Array(24).fill(0);
+  render();el('bgStatus').textContent='Du spielst als Weiß/Rot. Viel Erfolg!';
+ }
+ function side(piece){return piece?(piece[0]==='w'||piece==='r'||piece==='R'?1:-1):0}
+ function render(){
+  el('bgTurn').textContent=(turn===1?'Weiß / Rot':'Schwarz')+' ist am Zug';
+  if(kind==='mills'){let out='<div class="board" style="grid-template-columns:repeat(7,minmax(28px,48px));max-width:360px">';for(let r=0;r<7;r++)for(let c=0;c<7;c++){let i=millPts.findIndex(p=>p[0]===r&&p[1]===c);out+=i<0?'<span></span>':`<button class="square" data-mp="${i}" style="border-radius:50%;background:${board[i]===1?'#e65b6c':board[i]===-1?'#20283e':'#7585ad'}">${board[i]?'●':'·'}</button>`}el('bgBoard').innerHTML=out+'</div>';document.querySelectorAll('[data-mp]').forEach(b=>b.onclick=()=>millClick(+b.dataset.mp));return}
+  el('bgBoard').innerHTML='<div class="board">'+board.map((v,i)=>`<button class="square ${(Math.floor(i/8)+i%8)%2?'dark':'light'} ${selected===i?'selected':''}" data-sq="${i}">${kind==='chess'?(chessGlyph[v]||''):(v?(v==='R'?'🔴👑':v==='B'?'⚫👑':v==='r'?'🔴':'⚫'):'')}</button>`).join('')+'</div>';
+  document.querySelectorAll('[data-sq]').forEach(b=>b.onclick=()=>squareClick(+b.dataset.sq));
+ }
+ function movesFrom(i,sideOverride=turn){
+  const piece=board[i];if(!piece||side(piece)!==sideOverride)return [];
+  let r=i>>3,c=i%8,out=[];
+  const add=(rr,cc)=>{if(rr<0||rr>7||cc<0||cc>7)return false;let j=rr*8+cc;if(!board[j]){out.push(j);return true}if(side(board[j])!==sideOverride)out.push(j);return false};
+  if(kind==='chess'){
+   let color=piece[0],t=piece[1];
+   if(t==='p'){let d=color==='w'?-1:1,rr=r+d;if(rr>=0&&rr<8&&!board[rr*8+c]){out.push(rr*8+c);if((color==='w'?r===6:r===1)&&!board[(r+2*d)*8+c])out.push((r+2*d)*8+c)}for(let dc of [-1,1]){let cc=c+dc;if(rr>=0&&rr<8&&cc>=0&&cc<8&&board[rr*8+cc]&&board[rr*8+cc][0]!==color)out.push(rr*8+cc)}}
+   if(t==='n')for(let [dr,dc] of [[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]])add(r+dr,c+dc);
+   if(t==='k')for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++)if(dr||dc)add(r+dr,c+dc);
+   if(['r','b','q'].includes(t)){let dirs=[];if(t!=='b')dirs.push([1,0],[-1,0],[0,1],[0,-1]);if(t!=='r')dirs.push([1,1],[1,-1],[-1,1],[-1,-1]);for(let [dr,dc] of dirs){let rr=r+dr,cc=c+dc;while(rr>=0&&rr<8&&cc>=0&&cc<8){let j=rr*8+cc;if(!board[j])out.push(j);else{if(side(board[j])!==sideOverride)out.push(j);break}rr+=dr;cc+=dc}}}
+  }else{
+   let king=piece==='R'||piece==='B',forward=piece.toLowerCase()==='r'?-1:1,dirs=king?[[-1,-1],[-1,1],[1,-1],[1,1]]:[[forward,-1],[forward,1]];
+   for(let [dr,dc] of dirs){let rr=r+dr,cc=c+dc;if(rr<0||rr>7||cc<0||cc>7)continue;let j=rr*8+cc;if(!board[j])out.push(j);else if(side(board[j])!==sideOverride){let r2=rr+dr,c2=cc+dc;if(r2>=0&&r2<8&&c2>=0&&c2<8&&!board[r2*8+c2])out.push(r2*8+c2)}}
+  }
+  return out;
+ }
+ function squareClick(i){
+  if(over||mode==='online'||(mode==='ai'&&turn===-1))return;
+  if(selected<0){if(board[i]&&side(board[i])===turn){selected=i;render()}return}
+  let valid=movesFrom(selected);if(valid.includes(i)){let p=board[selected];if(kind==='checkers'&&Math.abs((i>>3)-(selected>>3))===2)board[(i+selected)/2]=null;board[i]=p;board[selected]=null;if(kind==='chess'&&p[1]==='p'&&((i>>3)===0||(i>>3)===7))board[i]=p[0]+'q';if(kind==='checkers'&&((p==='r'&&(i>>3)===0)||(p==='b'&&(i>>3)===7)))board[i]=p.toUpperCase();if(kind==='chess'&&p[1]==='k'&&false){}selected=-1;afterMove()}else{selected=board[i]&&side(board[i])===turn?i:-1;render()}
+ }
+ function afterMove(){turn*=-1;render();if(mode==='ai'&&turn===-1)setTimeout(aiMove,400)}
+ function aiMove(){
+  if(over)return;
+  let all=[];for(let i=0;i<64;i++)if(board[i]&&side(board[i])===-1)for(let j of movesFrom(i,-1))all.push([i,j]);
+  if(!all.length){over=true;el('bgStatus').textContent='Der Computer hat keine möglichen Züge. Du gewinnst!';return}
+  let captures=all.filter(([a,b])=>board[b]),pool=all;
+  if(difficulty==='normal'&&captures.length)pool=captures;
+  if(difficulty==='hard'&&captures.length){const val={p:1,n:3,b:3,r:5,q:9,k:100};captures.sort((m,n)=>(val[n[1]&&board[n[1]]?board[n[1]][1]:'p']||1)-(val[m[1]&&board[m[1]]?board[m[1]][1]:'p']||1));pool=captures.slice(0,Math.max(1,Math.ceil(captures.length/3)))}
+  let [a,b]=pool[Math.floor(Math.random()*pool.length)],p=board[a];if(kind==='checkers'&&Math.abs((b>>3)-(a>>3))===2)board[(a+b)/2]=null;board[b]=p;board[a]=null;if(kind==='chess'&&p[1]==='p'&&(b>>3)===7)board[b]='bq';if(kind==='checkers'&&p==='b'&&(b>>3)===7)board[b]='B';turn=1;render();el('bgStatus').textContent='Der Computer hat gezogen. Du bist dran.'
+ }
+ function millMade(i,s){return millLines.some(line=>line.includes(i)&&line.every(j=>board[j]===s))}
+ function millClick(i){
+  if(over||mode==='online'||(mode==='ai'&&turn===-1))return;
+  if(removeMode){if(board[i]===-turn){board[i]=0;removeMode=false;turn*=-1;render();if(mode==='ai'&&turn===-1)setTimeout(millAI,400)}return}
+  if(phase==='place'){if(board[i])return;board[i]=turn;placed[turn===1?0:1]++;if(millMade(i,turn)){removeMode=true;el('bgStatus').textContent='Mühle! Entferne einen gegnerischen Stein.'}else turn*=-1}
+  else if(selected<0){if(board[i]===turn)selected=i}
+  else if(!board[i]&&adj[selected].includes(i)){board[i]=turn;board[selected]=0;selected=-1;if(millMade(i,turn)){removeMode=true;el('bgStatus').textContent='Mühle! Entferne einen gegnerischen Stein.'}else turn*=-1}
+  else selected=board[i]===turn?i:-1;
+  if(placed[0]>=9&&placed[1]>=9)phase='move';render();if(mode==='ai'&&turn===-1&&!removeMode)setTimeout(millAI,400)
+ }
+ function millAI(){
+  if(over||turn!==-1||mode!=='ai')return;
+  if(removeMode){let ix=board.findIndex((v,i)=>v===1&&!millMade(i,1));if(ix<0)ix=board.indexOf(1);if(ix>=0)board[ix]=0;removeMode=false;turn=1;render();return}
+  if(phase==='place'){let empty=board.map((v,i)=>v===0?i:-1).filter(i=>i>=0);if(!empty.length)return;let i=empty[Math.floor(Math.random()*empty.length)];board[i]=-1;placed[1]++;if(millMade(i,-1))removeMode=true;else turn=1;if(placed[0]>=9&&placed[1]>=9)phase='move'}
+  else{let ms=[];board.forEach((v,i)=>{if(v===-1)adj[i].forEach(j=>{if(!board[j])ms.push([i,j])})});if(!ms.length){over=true;el('bgStatus').textContent='Keine Züge mehr. Du gewinnst!';return}let [a,b]=ms[Math.floor(Math.random()*ms.length)];board[b]=-1;board[a]=0;if(millMade(b,-1))removeMode=true;else turn=1}
+  render();if(removeMode)setTimeout(millAI,350)
+ }
+ newGame();
+}
+
+</script>
+</body></html>
