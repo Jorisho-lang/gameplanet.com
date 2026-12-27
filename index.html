@@ -15,6 +15,12 @@ button,input{font:inherit}button{cursor:pointer;border:0;border-radius:13px;padd
 .searchrow{display:flex;gap:10px;margin:12px 0 24px}.searchrow input{flex:1;min-width:0;background:#11172b;border:1px solid var(--line);border-radius:13px;padding:13px 15px;color:white}
 .section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 15px}.section-head h2{margin:0;font-size:1.55rem}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.gamecard{background:linear-gradient(160deg,#171e37,#101528);border:1px solid var(--line);border-radius:20px;padding:18px;transition:.18s;display:flex;flex-direction:column;min-height:220px}.gamecard:hover{transform:translateY(-3px);border-color:#7565ce}.gameicon{font-size:2.6rem;margin-bottom:8px}.tag{display:inline-block;color:var(--blue);background:#55c7ff16;border-radius:30px;padding:4px 9px;font-size:.75rem;font-weight:750}.gamecard h3{margin:9px 0 4px}.gamecard p{color:var(--muted);margin:0 0 15px;flex:1}.gamecard button{width:100%}
 .gamearea{display:none;margin:26px 0 60px;background:#11172b;border:1px solid var(--line);border-radius:22px;padding:clamp(17px,4vw,30px)}.gamearea.show{display:block}.game-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.game-top h2{margin:0}.ghost{background:#ffffff12;box-shadow:none}.game-content{max-width:700px;margin:22px auto 4px;text-align:center}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}.answers button{background:#252e50;box-shadow:none}.answers button.correct{background:#14664e}.answers button.wrong{background:#7b3042}.memory{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:460px;margin:20px auto}.mem{aspect-ratio:1;background:#252e50;border:1px solid #3b4774;border-radius:15px;font-size:clamp(1.5rem,5vw,2.4rem);padding:0}.mem.revealed{background:#30305d}.number-input{display:flex;gap:9px;justify-content:center;margin:18px auto;max-width:360px}.number-input input{width:120px;background:#0b1020;color:white;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}.notice{color:var(--green);min-height:28px;margin-top:12px}.stats{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;color:var(--muted)}footer{border-top:1px solid var(--line);margin-top:50px;padding:24px 0;color:var(--muted);font-size:.88rem}
+
+.feedback{margin:28px 0 45px;background:#11172b;border:1px solid var(--line);border-radius:22px;padding:22px}
+.feedback form{display:grid;gap:12px;max-width:720px}
+.feedback input,.feedback select,.feedback textarea{width:100%;background:#0b1020;color:white;border:1px solid var(--line);border-radius:12px;padding:12px}
+.feedback textarea{min-height:120px;resize:vertical}
+.feedback .hint{color:var(--muted);font-size:.9rem}
 .hidden{display:none!important}
 @media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:25px}.hero-card{display:none}.grid{grid-template-columns:1fr 1fr}.top{align-items:flex-start;gap:12px;flex-direction:column}.nav{width:100%}}
 @media(max-width:460px){.grid{grid-template-columns:1fr}.answers{grid-template-columns:1fr}.memory{gap:7px}.gamecard{min-height:190px}}
@@ -48,11 +54,30 @@ button,input{font:inherit}button{cursor:pointer;border:0;border-radius:13px;padd
     <div class="game-top"><h2 id="game-title">Spiel</h2><button class="ghost" onclick="closeGame()">← Zurück zu den Spielen</button></div>
     <div class="game-content" id="game-content"></div>
   </section>
+  <section class="feedback" id="feedback">
+    <div class="eyebrow">Wir möchten besser werden</div>
+    <h2>💬 Feedback &amp; Fehler melden</h2>
+    <p class="muted">Ist dir ein Fehler aufgefallen oder hast du eine Idee? Schreib uns!</p>
+    <form id="feedbackForm">
+      <label>Worum geht es?
+        <select id="feedbackGame"><option>Allgemeines Feedback</option><option>Wissensblitz</option><option>Memory</option><option>Zahlenblitz</option><option>Sternen-Sprung</option></select>
+      </label>
+      <label>Deine Nachricht
+        <textarea id="feedbackMessage" required maxlength="3000" placeholder="Beschreibe deinen Vorschlag oder Fehler …"></textarea>
+      </label>
+      <label>Dein Name (optional)
+        <input id="feedbackName" maxlength="60" placeholder="Name oder Spitzname">
+      </label>
+      <button type="submit">Feedback per E-Mail senden</button>
+      <p class="hint">Dein E-Mail-Programm öffnet sich mit deiner Nachricht. Du musst die E-Mail dort noch selbst absenden.</p>
+    </form>
+  </section>
 </main>
 <footer><div class="wrap">© <span id="year"></span> GamePlanet · Ein kleines unabhängiges Hobbyprojekt. Kostenlos spielbar.</div></footer>
 <script>
 const $=s=>document.querySelector(s);
 $('#year').textContent=new Date().getFullYear();
+$('#feedbackForm').addEventListener('submit',e=>{e.preventDefault();const subject=encodeURIComponent('GamePlanet Feedback: '+$('#feedbackGame').value);const body=encodeURIComponent('Spiel/Bereich: '+$('#feedbackGame').value+'\\nName: '+($('#feedbackName').value||'Nicht angegeben')+'\\n\\nNachricht:\\n'+$('#feedbackMessage').value);window.location.href='mailto:fhkkl943@gmail.com?subject='+subject+'&body='+body;});
 let activeFilter='Alle';
 document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{activeFilter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));filterCards()}));
 $('#search').addEventListener('input',filterCards);
@@ -60,16 +85,30 @@ function filterCards(){let q=$('#search').value.toLowerCase(),n=0;document.query
 function openGame(type){$('#gamearea').classList.add('show');$('#gamearea').scrollIntoView({behavior:'smooth',block:'start'});if(type==='quiz')startQuiz();if(type==='memory')startMemory();if(type==='number')startNumber()}
 function closeGame(){$('#gamearea').classList.remove('show');$('#game-content').innerHTML=''}
 function scoreBoard(label,value){return `<div class="stats"><span>${label}: <b>${value}</b></span></div>`}
-const questions=[
- {q:'Welcher Planet ist der Sonne am nächsten?',a:['Venus','Merkur','Mars','Jupiter'],c:1},
- {q:'Wie viele Seiten hat ein Würfel?',a:['4','6','8','12'],c:1},
- {q:'Welches Tier ist ein Säugetier?',a:['Hai','Frosch','Delfin','Forelle'],c:2},
- {q:'Wie heißt die Hauptstadt von Frankreich?',a:['Rom','Madrid','Paris','Lissabon'],c:2},
- {q:'Wie viele Minuten hat eine Stunde?',a:['50','60','70','100'],c:1},
- {q:'Welche Farbe entsteht aus Blau und Gelb?',a:['Grün','Violett','Orange','Rosa'],c:0},
- {q:'Auf welchem Kontinent liegt Ägypten größtenteils?',a:['Europa','Afrika','Asien','Südamerika'],c:1}
-];
-function startQuiz(){ $('#game-title').textContent='🧠 Wissensblitz';let i=0,score=0;function render(){if(i>=questions.length){$('#game-content').innerHTML=`<h3>Runde geschafft!</h3><p>Du hast ${score} von ${questions.length} Punkten erreicht.</p><p class="notice">Dein Highscore: ${saveBest('quiz',score)}</p><button onclick="startQuiz()">Nochmal spielen</button>`;return}let q=questions[i];$('#game-content').innerHTML=`${scoreBoard('Frage',`${i+1}/${questions.length}`)}<h3>${q.q}</h3><div class="answers">${q.a.map((a,j)=>`<button data-a="${j}">${a}</button>`).join('')}</div><div class="notice" id="feedback"></div>`;document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{let chosen=+b.dataset.a;document.querySelectorAll('[data-a]').forEach(x=>x.disabled=true);if(chosen===q.c){score++;b.classList.add('correct');$('#feedback').textContent='Richtig! +1 Punkt';}else{b.classList.add('wrong');document.querySelector(`[data-a="${q.c}"]`).classList.add('correct');$('#feedback').textContent='Nicht ganz. Die grüne Antwort ist richtig.'}setTimeout(()=>{i++;render()},850)})}render()}
+const questions=[{"q": "Welcher Planet ist der Sonne am nächsten?", "a": ["Venus", "Merkur", "Mars", "Jupiter"], "c": 1}, {"q": "Wie viele Seiten hat ein Würfel?", "a": ["4", "6", "8", "12"], "c": 1}, {"q": "Welches Tier ist ein Säugetier?", "a": ["Hai", "Frosch", "Delfin", "Forelle"], "c": 2}, {"q": "Wie heißt die Hauptstadt von Frankreich?", "a": ["Rom", "Madrid", "Paris", "Lissabon"], "c": 2}, {"q": "Wie viele Minuten hat eine Stunde?", "a": ["50", "60", "70", "100"], "c": 1}, {"q": "Welche Farbe entsteht aus Blau und Gelb?", "a": ["Grün", "Violett", "Orange", "Rosa"], "c": 0}, {"q": "Auf welchem Kontinent liegt Ägypten größtenteils?", "a": ["Europa", "Afrika", "Asien", "Südamerika"], "c": 1}, {"q": "Wie viele Beine hat eine Spinne?", "a": ["6", "8", "10", "12"], "c": 1}, {"q": "Welches Gas nehmen Pflanzen bei der Fotosynthese auf?", "a": ["Sauerstoff", "Kohlendioxid", "Helium", "Wasserstoff"], "c": 1}, {"q": "Wie heißt die größte Zahl mit nur einer Ziffer?", "a": ["8", "9", "10", "0"], "c": 1}, {"q": "Wie viele Bundesländer hat Deutschland?", "a": ["14", "15", "16", "17"], "c": 2}, {"q": "Welcher Ozean ist der größte?", "a": ["Atlantik", "Indischer Ozean", "Arktischer Ozean", "Pazifik"], "c": 3}, {"q": "Wie nennt man gefrorenes Wasser?", "a": ["Dampf", "Eis", "Nebel", "Reif"], "c": 1}, {"q": "Welches Instrument hat Tasten und Saiten?", "a": ["Flöte", "Klavier", "Trommel", "Trompete"], "c": 1}, {"q": "Wie viele Monate haben 31 Tage?", "a": ["5", "6", "7", "8"], "c": 2}, {"q": "Welche Sprache wird hauptsächlich in Brasilien gesprochen?", "a": ["Spanisch", "Portugiesisch", "Französisch", "Englisch"], "c": 1}, {"q": "Wie heißt der rote Planet?", "a": ["Venus", "Mars", "Saturn", "Neptun"], "c": 1}, {"q": "Was ist die Hauptstadt von Italien?", "a": ["Athen", "Rom", "Wien", "Bern"], "c": 1}, {"q": "Welches Tier ist für seinen schwarz-weißen Pelz bekannt?", "a": ["Panda", "Koala", "Fuchs", "Luchs"], "c": 0}, {"q": "Wie viele Ecken hat ein Dreieck?", "a": ["2", "3", "4", "5"], "c": 1}, {"q": "Welches Organ pumpt Blut durch den Körper?", "a": ["Lunge", "Herz", "Magen", "Leber"], "c": 1}, {"q": "Wie heißt der höchste Berg der Erde über dem Meeresspiegel?", "a": ["Mont Blanc", "Mount Everest", "Zugspitze", "Kilimandscharo"], "c": 1}, {"q": "Welche Jahreszeit folgt auf den Sommer?", "a": ["Frühling", "Winter", "Herbst", "Sommer"], "c": 2}, {"q": "Wie viele Stunden hat ein Tag?", "a": ["12", "18", "24", "30"], "c": 2}, {"q": "Welcher Vogel kann besonders gut schwimmen und nicht fliegen?", "a": ["Adler", "Pinguin", "Amsel", "Spatz"], "c": 1}, {"q": "Wie nennt man die Wissenschaft von Sternen und Planeten?", "a": ["Biologie", "Astronomie", "Geologie", "Chemie"], "c": 1}, {"q": "Welche Form hat ein Fußball?", "a": ["Würfel", "Kugel", "Pyramide", "Zylinder"], "c": 1}, {"q": "Was ist die Hauptstadt von Spanien?", "a": ["Barcelona", "Madrid", "Sevilla", "Valencia"], "c": 1}, {"q": "Wie viele Farben hat ein klassischer Regenbogen?", "a": ["5", "6", "7", "8"], "c": 2}, {"q": "Welches Metall ist bei Raumtemperatur flüssig?", "a": ["Eisen", "Quecksilber", "Kupfer", "Gold"], "c": 1}, {"q": "Wie heißt das größte Land der Erde nach Fläche?", "a": ["Kanada", "China", "Russland", "USA"], "c": 2}, {"q": "Was entsteht, wenn Wasser kocht und gasförmig wird?", "a": ["Wasserdampf", "Sand", "Salz", "Eis"], "c": 0}, {"q": "Welches Tier legt Eier und ist ein Säugetier?", "a": ["Huhn", "Schnabeltier", "Krokodil", "Frosch"], "c": 1}, {"q": "Wie viele Minuten sind eine Viertelstunde?", "a": ["10", "15", "20", "25"], "c": 1}, {"q": "Welche Einheit misst elektrische Spannung?", "a": ["Volt", "Meter", "Liter", "Gramm"], "c": 0}, {"q": "Wie heißt die Hauptstadt von Japan?", "a": ["Seoul", "Peking", "Tokio", "Bangkok"], "c": 2}, {"q": "Welche Farbe hat Chlorophyll typischerweise?", "a": ["Rot", "Grün", "Blau", "Gelb"], "c": 1}, {"q": "Wie viele Planeten hat unser Sonnensystem?", "a": ["7", "8", "9", "10"], "c": 1}, {"q": "Welches ist das größte Säugetier?", "a": ["Afrikanischer Elefant", "Blauwal", "Giraffe", "Nilpferd"], "c": 1}, {"q": "Wie heißt die Währung in Japan?", "a": ["Won", "Yen", "Yuan", "Rupie"], "c": 1}, {"q": "Was ist 9 mal 7?", "a": ["56", "63", "72", "79"], "c": 1}, {"q": "Welcher Kontinent ist flächenmäßig der kleinste?", "a": ["Europa", "Australien", "Antarktika", "Südamerika"], "c": 1}, {"q": "Wie nennt man Tiere, die Pflanzen und Fleisch fressen?", "a": ["Pflanzenfresser", "Fleischfresser", "Allesfresser", "Zersetzer"], "c": 2}, {"q": "Welcher Planet ist für seine auffälligen Ringe bekannt?", "a": ["Mars", "Saturn", "Merkur", "Erde"], "c": 1}, {"q": "Wie viele Gramm sind ein Kilogramm?", "a": ["100", "500", "1000", "10.000"], "c": 2}, {"q": "Welches Land hat die Form eines Stiefels?", "a": ["Griechenland", "Italien", "Norwegen", "Portugal"], "c": 1}, {"q": "Wie heißt der Vorgang, bei dem Raupen zu Schmetterlingen werden?", "a": ["Verdunstung", "Metamorphose", "Gärung", "Rostung"], "c": 1}, {"q": "Welcher Sinn gehört zum Ohr?", "a": ["Sehen", "Hören", "Riechen", "Schmecken"], "c": 1}, {"q": "Wie viele Nullen hat eine Million?", "a": ["4", "5", "6", "7"], "c": 2}, {"q": "Welcher Stern steht im Zentrum unseres Sonnensystems?", "a": ["Sirius", "Polarstern", "Sonne", "Wega"], "c": 2}];
+
+function startQuiz(){
+ $('#game-title').textContent='🧠 Wissensblitz · 50 Level';
+ let level=Math.max(1,Number(localStorage.getItem('gp_quiz_level')||1)),score=0,round=[],idx=0;
+ function beginLevel(){round=[questions[(level-1)%questions.length]];idx=0;render()}
+ function render(){
+  const q=round[idx];
+  $('#game-content').innerHTML=`${scoreBoard('Level',level+' / 50')}<p class="muted">Jede Runde hat eine Wissensfrage. Schaffe sie, um das nächste Level freizuschalten.</p><h3>${q.q}</h3><div class="answers">${q.a.map((a,j)=>`<button data-a="${j}">${a}</button>`).join('')}</div><div class="notice" id="feedback"></div><p class="muted">Gesamtfortschritt: ${level-1} von 50 Leveln abgeschlossen</p>`;
+  document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{
+   document.querySelectorAll('[data-a]').forEach(x=>x.disabled=true);
+   if(+b.dataset.a===q.c){score++;b.classList.add('correct');$('#feedback').textContent='Richtig! Level geschafft.'}
+   else{b.classList.add('wrong');document.querySelector(`[data-a="${q.c}"]`).classList.add('correct');$('#feedback').textContent='Fast! Die markierte Antwort ist richtig. Du kannst das Level erneut versuchen.'}
+   const ok=+b.dataset.a===q.c;
+   setTimeout(()=>{
+    if(ok){
+      if(level<50){level++;localStorage.setItem('gp_quiz_level',level);$('#game-content').innerHTML=`<h3>✨ Level geschafft!</h3><p>Du hast ${score} richtige Antwort(en) in dieser Sitzung.</p><button id="nextQuiz">Weiter zu Level ${level}</button>`;$('#nextQuiz').onclick=beginLevel}
+      else{$('#game-content').innerHTML=`<h3>🏆 Alle 50 Wissensblitz-Level geschafft!</h3><p>Du hast die höchste Stufe erreicht.</p><button id="restartQuiz">Von vorn spielen</button>`;$('#restartQuiz').onclick=()=>{localStorage.setItem('gp_quiz_level',1);startQuiz()}}
+    }else{render()}
+   },750)
+  })
+ }
+ beginLevel()
+}
 function saveBest(key,score){let old=Number(localStorage.getItem('gp_'+key)||0),best=Math.max(old,score);localStorage.setItem('gp_'+key,best);return best}
 function startMemory(){ $('#game-title').textContent='🃏 Memory';let icons=['🍉','🚀','🎧','🐸','🌈','⚽','🍉','🚀','🎧','🐸','🌈','⚽'].sort(()=>Math.random()-.5),open=[],matched=[],moves=0;function render(){ $('#game-content').innerHTML=`<p>Finde alle sechs Paare. Züge: <b>${moves}</b></p><div class="memory">${icons.map((v,i)=>`<button class="mem ${matched.includes(i)||open.includes(i)?'revealed':''}" data-i="${i}">${matched.includes(i)||open.includes(i)?v:'?'}</button>`).join('')}</div><div class="notice" id="memmsg">${matched.length===12?'Geschafft! Highscore (wenigste Züge): '+bestMoves(moves):'Tippe zwei Karten an.'}</div><button class="ghost" onclick="startMemory()">Neu mischen</button>`;document.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{let n=+b.dataset.i;if(open.includes(n)||matched.includes(n)||open.length===2)return;open.push(n);if(open.length===2){moves++;render();if(icons[open[0]]===icons[open[1]]){matched.push(...open);open=[];render();if(matched.length===12)$('#memmsg').textContent='Geschafft! Deine Züge: '+moves+' · Bestwert: '+bestMoves(moves)}else setTimeout(()=>{open=[];render()},850)}else render()})}render()}
 function bestMoves(m){let old=Number(localStorage.getItem('gp_memory')||999),best=Math.min(old,m);localStorage.setItem('gp_memory',best);return best}
